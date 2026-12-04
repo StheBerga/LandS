@@ -408,6 +408,10 @@ cont_var_test <- function(data,
           dplyr::pull("complete") %>%
           all()
       )
+      if (is.factor(data[[id]])) {
+        data[[id]] <- droplevels(data[[id]])
+      }
+
       # Compute Friedman test
       # Friedman test is computed on `data` and not on `data_filtered` because the function
       # automatically excludes IDs with NA in the complete-block design
@@ -421,6 +425,10 @@ cont_var_test <- function(data,
         if (sum(is.na(data[[name]])) > 0) {
           vett_excl <- data %>% dplyr::filter(is.na(.data[[name]])) %>% dplyr::pull(.data[[id]])
           data_filtered <- data %>% dplyr::filter(!.data[[id]] %in% vett_excl)
+          # An unused ID level otherwise appears as an empty block.
+          if (is.factor(data_filtered[[id]])) {
+            data_filtered[[id]] <- droplevels(data_filtered[[id]])
+          }
         } else {
           data_filtered <- data
         }
