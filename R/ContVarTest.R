@@ -29,8 +29,8 @@
 #' @param statistic Specifies summary statistics to display for each variable. Default = "\{mean\} (\{sd\})".
 #' Format is defined by `gtsummary` package.
 #' @param id Character string giving the name of the subject identifier column,
-#'   required when `paired = TRUE`. The column must exist in `data`. Defaults to
-#'   `"ID"`.
+#'   required when `paired = TRUE`. For paired analyses, the column must exist
+#'   in `data` and contain a non-missing ID for every row. Defaults to `"ID"`.
 #' @param num_dec Decimal number for summary statistics (Default = 2).
 #' @param p_adjust_method Method used to adjust omnibus or two-group
 #'   p-values across variables. Accepts the methods in `stats::p.adjust.methods`
@@ -247,6 +247,13 @@ cont_var_test <- function(data,
     if (!id %in% names(data)) {
       stop("The ID variable '", id, "' was not found in 'data'.",
            call. = FALSE)
+    }
+
+    subject_ids <- data[[id]]
+    if (anyNA(subject_ids) ||
+        (is.factor(subject_ids) && anyNA(as.character(subject_ids)))) {
+      stop("Subject ID column '", id, "' contains missing values. ",
+           "Paired analyses require a subject ID for every row.", call. = FALSE)
     }
   }
 

@@ -46,8 +46,8 @@ and the Dunn's All-Pairs Rank Comparison Test when `paired=FALSE`.}
 Format is defined by `gtsummary` package.}
 
 \item{id}{Character string giving the name of the subject identifier column,
-required when `paired = TRUE`. The column must exist in `data`. Defaults to
-`"ID"`.}
+required when `paired = TRUE`. For paired analyses, the column must exist
+in `data` and contain a non-missing ID for every row. Defaults to `"ID"`.}
 
 \item{num_dec}{Decimal number for summary statistics (Default = 2).}
 
