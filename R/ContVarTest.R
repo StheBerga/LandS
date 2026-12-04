@@ -24,7 +24,8 @@
 #'   paired or repeated measures across levels of `group`. Defaults to `FALSE`.
 #' @param group Character string giving the name of the grouping variable.
 #'   This column must exist in `data` and be a factor with at least two observed
-#'   levels.
+#'   levels. Group labels cannot contain the exact substring `" vs "`
+#'   (with a space on each side).
 #' @param statistic Specifies summary statistics to display for each variable. Default = "\{mean\} (\{sd\})".
 #' Format is defined by `gtsummary` package.
 #' @param id Character string giving the name of the subject identifier column,
@@ -230,6 +231,11 @@ cont_var_test <- function(data,
   if (nlevels(data[[group]]) < 2L) {
     stop("The grouping variable '", group,
          "' must have at least two observed levels.", call. = FALSE)
+  }
+
+  if (any(grepl(" vs ", levels(data[[group]]), fixed = TRUE))) {
+    stop("Group labels cannot contain ' vs ' (with a space on each side).",
+         call. = FALSE)
   }
 
   if (paired) {

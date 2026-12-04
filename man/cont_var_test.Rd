@@ -33,7 +33,8 @@ paired or repeated measures across levels of `group`. Defaults to `FALSE`.}
 
 \item{group}{Character string giving the name of the grouping variable.
 This column must exist in `data` and be a factor with at least two observed
-levels.}
+levels. Group labels cannot contain the exact substring `" vs "`
+(with a space on each side).}
 
 \item{type}{Choose the posthoc test to perform when `levels(group)>2`.
 The function supports all the tests from the `PMCMRplus` package,
