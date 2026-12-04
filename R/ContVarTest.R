@@ -79,6 +79,8 @@
 #' repeated-measure blocks; when performing Wilcoxon's signed rank test, subjects
 #' ids must be in the same order across group variable to perform paired analyses
 #' correctly.
+#' In paired analyses, each subject-group combination may occur only once.
+#'
 #' For paired analyses involving more than two groups, the Friedman test
 #' requires a complete block design, where each subject must have
 #' exactly one observation for every level of the grouping variable.
@@ -254,6 +256,14 @@ cont_var_test <- function(data,
         (is.factor(subject_ids) && anyNA(as.character(subject_ids)))) {
       stop("Subject ID column '", id, "' contains missing values. ",
            "Paired analyses require a subject ID for every row.", call. = FALSE)
+    }
+
+    duplicate_row <- anyDuplicated(data[c(id, group)])
+    if (duplicate_row > 0L) {
+      stop("Duplicate paired observation: subject ID '",
+           as.character(subject_ids[duplicate_row]),
+           "' has more than one row for group '",
+           as.character(data[[group]][duplicate_row]), "'.", call. = FALSE)
     }
   }
 

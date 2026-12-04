@@ -108,6 +108,8 @@ removed from that variable-specific analysis to preserve complete pairs or
 repeated-measure blocks; when performing Wilcoxon's signed rank test, subjects
 ids must be in the same order across group variable to perform paired analyses
 correctly.
+In paired analyses, each subject-group combination may occur only once.
+
 For paired analyses involving more than two groups, the Friedman test
 requires a complete block design, where each subject must have
 exactly one observation for every level of the grouping variable.
