@@ -10,8 +10,6 @@
 #'   \item >2 groups, paired: Friedman rank-sum test, with exact post-hoc tests by default.
 #' }
 #'
-#' Set `p_adjust_method = "none"` to return unadjusted p-values for both
-#' omnibus and post-hoc tests.
 #' The following summary statistics can be computed:
 #' `median`, `mean`, `sd`, `min`, `max`, `q1`, `q3`, `n`, and `range`.
 #' For paired analyses, the summary statistics will be computed only for
@@ -33,11 +31,17 @@
 #'   required when `paired = TRUE`. The column must exist in `data`. Defaults to
 #'   `"ID"`.
 #' @param num_dec Decimal number for summary statistics (Default = 2).
-#' @param p_adjust_method Character string specifying the multiplicity
-#' adjustment method used for omnibus and post-hoc tests. Supports all methods
-#' in `stats::p.adjust.methods`, including `"none"` for no adjustment. Passed
-#' to the `PMCMRplus` post-hoc test functions. If `NULL` (Default), `"fdr"` is
-#' used.
+#' @param p_adjust_method Method used to adjust omnibus or two-group
+#'   p-values across variables. Accepts the methods in `stats::p.adjust.methods`
+#'   and uses `"fdr"` when `NULL` (the default).
+#'   For post-hoc tests that support a choice of adjustment method, the
+#'   same method is applied to the pairwise comparisons within each
+#'   variable. Use `"none"` to skip these adjustments.
+#'   Nemenyi tests always use their built-in single-step adjustment.
+#'   Miller's test uses its own chi-squared reference distribution
+#'   without an additional p-value adjustment. For both tests,
+#'   `p_adjust_method` still affects which variables qualify for
+#'   post-hoc testing through `omnibus_threshold`.
 #' @param excel Logical. If `TRUE`, writes the result list to an Excel workbook
 #' with one sheet per result table (Default = `FALSE`).
 #' @param excel_path Path where you want to save the Excel file (Default "Results.xlsx").
@@ -56,10 +60,13 @@
 #'   \item{Raw_tests}{Summary statistics and unformatted p-values.}
 #'   \item{Form_tests}{Summary statistics and formatted p-values.}
 #'   \item{MW or WS _type}{Raw and adjusted p-values; returned for two-group analyses.}
-#'   \item{FR or KW _type_p_adjust_method}{Global test with raw and adjusted p-values,
-#'   adjusted p-values for post-hoc comparisons; returned for analyses with more than two groups.}
+#'   \item{FR or KW _type_p_adjust_method}{Raw and adjusted omnibus p-values
+#'   and post-hoc p-values for analyses with more than two groups.}
 #' }
-#' The name of the last data frame is given by the omnibus test, `type` of post-hoc comparisons if performed, and `p_adjust_method`
+#' The last data frame's name includes the test, the post-hoc `type` for
+#' analyses with more than two groups, and the resolved `p_adjust_method`.
+#' For example, `KW_nemenyi_fdr` contains FDR-adjusted omnibus p-values
+#' and single-step Nemenyi p-values.
 #' @export
 #'
 #' @importFrom magrittr %>%
@@ -245,7 +252,7 @@ cont_var_test <- function(data,
 
       x <- data %>%
         dplyr::filter(.data[[group]] == lvl) %>%
-        dplyr::pull(name)
+        dplyr::pull(!!name)
 
       vals <- list(
         mean   = round(mean(x, na.rm = TRUE), num_dec),
