@@ -86,7 +86,7 @@
 #' exactly one observation for every level of the grouping variable.
 #'
 #' Missing subject-group combinations are not allowed, even when the
-#' miaaing observations do not contain any non-`NA` values.
+#' missing observations do not contain any non-`NA` values.
 #'
 #' A simple way to create a complete block design is:
 #'
@@ -150,6 +150,7 @@ cont_var_test <- function(data,
                           excel_path = "Results.xlsx",
                           verbose = TRUE) {
 
+  # Check p_adjust_method argument validity
   if (is.null(p_adjust_method)) {
     p_adjust_method = "fdr"
   }
@@ -163,7 +164,10 @@ cont_var_test <- function(data,
     )
   }
 
+  # Record start time for progress bar
   start_time <- Sys.time()
+
+  # Initialize list to store results
   res <- list()
 
   # Accept only objects of class dataframe as input
@@ -180,16 +184,19 @@ cont_var_test <- function(data,
     )
   }
 
+  # Check if paired is a single logical value
   if (!is.logical(paired) || length(paired) != 1L || is.na(paired)) {
     stop("'paired' must be a single TRUE or FALSE value.", call. = FALSE)
   }
 
+  # Check if variables is a non-empty character vector of column names
   if (!is.character(variables) || length(variables) == 0L ||
       anyNA(variables) || any(!nzchar(variables))) {
     stop("'variables' must be a non-empty character vector of column names.",
          call. = FALSE)
   }
 
+  # Check if all specified variables exist in the data frame
   missing_variables <- setdiff(variables, names(data))
 
   if (length(missing_variables) > 0L) {
@@ -200,6 +207,7 @@ cont_var_test <- function(data,
     )
   }
 
+  # Check if all specified variables are numeric
   non_numeric_variables <- variables[
     !vapply(data[variables], is.numeric, logical(1))
   ]
@@ -212,6 +220,8 @@ cont_var_test <- function(data,
     )
   }
 
+  # Check if group is a single character value naming a factor
+  # column in the data frame
   if (missing(group) || !is.character(group) || length(group) != 1L ||
       is.na(group) || !nzchar(group)) {
     stop("'group' must name exactly one column.", call. = FALSE)
@@ -227,7 +237,8 @@ cont_var_test <- function(data,
          call. = FALSE)
   }
 
-  # Drop unused levels (levels with no observations)
+  # Drop unused group levels (levels with no observations) and
+  # check that there are at least two observed levels
   data[[group]] <- droplevels(data[[group]])
 
   if (nlevels(data[[group]]) < 2L) {
@@ -240,6 +251,8 @@ cont_var_test <- function(data,
          call. = FALSE)
   }
 
+  # Check if id is a single character value naming a column in the data frame
+  # with no missing values and no duplicate rows when paired = TRUE
   if (paired) {
     if (!is.character(id) || length(id) != 1L || is.na(id) || !nzchar(id)) {
       stop("'id' must name exactly one column when 'paired = TRUE'.",
@@ -267,8 +280,11 @@ cont_var_test <- function(data,
     }
   }
 
+  # convert statistic to lower case for consistency
   statistic <- stringr::str_to_lower(statistic)
 
+  # Function to compute summary statistics for each group such as
+  # mean, sd, median, iqr, min, max, q1, q3
   compute.stats <- function(data, group, name, levels, statistic, num_dec) {
 
     stats <- sapply(levels, function(lvl) {
@@ -311,7 +327,7 @@ cont_var_test <- function(data,
                      "pvalue", "padj")) %>%
       dplyr::mutate(Variable = variables)
 
-    # Mann-Whitney Test
+    # Paired FALSE: Mann-Whitney Test
     if (paired == FALSE) {
 
       for (i in seq_along(variables)) {
@@ -331,7 +347,7 @@ cont_var_test <- function(data,
       if (verbose) message("Mann-Whitney Rank Sum test used")
     }
 
-    # Wilcoxon Test
+    # Paired TRUE: Wilcoxon Test
     if (paired == TRUE) {
 
       if (sum(is.na(data[, variables])) > 0) {
@@ -376,7 +392,7 @@ cont_var_test <- function(data,
       if (verbose) message("Wilcoxon signed rank test used")
     }
 
-  } else {
+  } else { # More than 2 groups
 
     posthoc <- NULL
 
@@ -418,6 +434,8 @@ cont_var_test <- function(data,
           dplyr::pull("complete") %>%
           all()
       )
+
+      # Drop unused levels in the ID column
       if (is.factor(data[[id]])) {
         data[[id]] <- droplevels(data[[id]])
       }
@@ -429,9 +447,12 @@ cont_var_test <- function(data,
       table.p[["Omnibus.padj"]] <- stats::p.adjust(table.p[["Omnibus.raw"]], method = p_adjust_method)
 
 
+      # Compute post-hoc on filtered data
       for (i in seq_along(variables)) {
         name <- variables[i]
 
+        # Filter data: for the current outcome, keep only subjects with complete measurements
+        # and drop any unused subject ID levels.
         if (sum(is.na(data[[name]])) > 0) {
           vett_excl <- data %>% dplyr::filter(is.na(.data[[name]])) %>% dplyr::pull(.data[[id]])
           data_filtered <- data %>% dplyr::filter(!.data[[id]] %in% vett_excl)
@@ -443,6 +464,8 @@ cont_var_test <- function(data,
           data_filtered <- data
         }
 
+        # Compute per-group summaries for the current outcome using complete subjects.
+        # If no subjects remain, leave the summary cells as NA.
         if (nrow(data_filtered) > 0) {
           table.p[table.p$Variable == name, 1+(1:nlevels(data[[group]]))] <-
             compute.stats(data = data_filtered, group = group, name = name, levels = levels, statistic = statistic, num_dec = num_dec)
@@ -450,6 +473,7 @@ cont_var_test <- function(data,
 
         }
 
+        # Compute post-hoc tests only if the omnibus test is significant. If the omnibus test is not significant, leave the post-hoc cells as NA.
         if(!is.na(table.p[table.p$Variable == name, "Omnibus.padj"]) && table.p[table.p$Variable == name, "Omnibus.padj"] <= omnibus_threshold) {
           # If the omnibus test is significant, perform pairwise comparisons
           if (type == "c" || type == "conover") {
@@ -469,11 +493,12 @@ cont_var_test <- function(data,
             stopifnot("IDs are not sorted in the appropriate order within group variable. \n Please refer to function description for details" =
                         all(vapply(listIDs[-1], function(x) identical(names(x), names(listIDs[[1]])), logical(1))))
             mat_posthoc <- stats::pairwise.wilcox.test(data_filtered[[name]], g = data_filtered[[group]], p.adjust.method = p_adjust_method, paired = TRUE)$p.value
-            posthoc = "Pairwise signed Wilcoxon Rank Sum Tests"
+            posthoc = "Pairwise Wilcoxon Signed-Rank Tests"
           } else {
             stop("Pairwise comparison is not defined properly \n Please refer to function description for details")
           }
 
+          # Move the post-hoc p-values to the correct cells in the output table
           for (contrast in vett_contrasts) {
             x <- strsplit(contrast, " vs ")[[1]]
             table.p[table.p$Variable == name, contrast] <- mat_posthoc[x[2], x[1]]
@@ -498,7 +523,7 @@ cont_var_test <- function(data,
       }
     }
 
-    # Kruskal Wallis and post hoc tests
+    # Paired False: Kruskal Wallis and post hoc tests
     if(paired == FALSE) {
       if (is.null(type)) {
         type <- "d"
@@ -510,9 +535,11 @@ cont_var_test <- function(data,
       for (i in seq_along(variables)) {
         name <- variables[i]
 
+        # Compute per-group summaries for the current outcome.
         table.p[table.p$Variable == name, 1+(1:nlevels(data[[group]]))] <-
           compute.stats(data = data, group = group, name = name, levels = levels, statistic = statistic, num_dec = num_dec)
 
+        # Compute post-hoc tests only if the omnibus test is significant. If the omnibus test is not significant, leave the post-hoc cells as NA.
         if(!is.na(table.p[table.p$Variable == name, "Omnibus.padj"]) && table.p[table.p$Variable == name, "Omnibus.padj"] <= omnibus_threshold) {
           # If the omnibus test is significant, perform pairwise comparisons
           if (type == "c" || type == "conover") {
@@ -531,6 +558,7 @@ cont_var_test <- function(data,
             stop("Pairwise comparison is not defined properly \n Please refer to function description for details")
           }
 
+          # Move the post-hoc p-values to the correct cells in the output table
           for (contrast in vett_contrasts) {
             x <- strsplit(contrast, " vs ")[[1]]
             table.p[table.p$Variable == name, contrast] <- mat_posthoc[x[2], x[1]]
@@ -558,24 +586,25 @@ cont_var_test <- function(data,
     }
   }
 
+  # Compute the adjusted p-values for the raw test in case of two groups (adjusted omnibus are computed above)
+  # and format the p-values for the formatted test
   res[["Raw_tests"]] <- table.p %>%
-    dplyr::mutate(dplyr::across(dplyr::any_of("Omnibus.padj"), ~stats::p.adjust(.data[["Omnibus.raw"]], p_adjust_method)),
-                  dplyr::across(dplyr::any_of("padj"), ~stats::p.adjust(.data[["pvalue"]], p_adjust_method)))
-  res[["Form_tests"]] <- table.p %>%
-    dplyr::mutate(dplyr::across(dplyr::any_of("Omnibus.padj"), ~stats::p.adjust(.data[["Omnibus.raw"]], p_adjust_method)),
-                  dplyr::across(dplyr::any_of("padj"), ~stats::p.adjust(.data[["pvalue"]], p_adjust_method))) %>%
+    dplyr::mutate(dplyr::across(dplyr::any_of("padj"), ~stats::p.adjust(.data[["pvalue"]], p_adjust_method)))
+
+  res[["Form_tests"]] <- res[["Raw_tests"]] %>%
     dplyr::arrange(.data[[if ("Omnibus.padj" %in% names(table.p)) "Omnibus.padj" else "padj"]]) %>%
     dplyr::mutate(dplyr::across((2+length(levels)):dplyr::last_col(), function(x) LandS::formatz_p(x)))
-  res[[3]] <- table.p %>%
-    dplyr::mutate(dplyr::across(dplyr::any_of("Omnibus.padj"), ~stats::p.adjust(Omnibus.raw, p_adjust_method)),
-                  dplyr::across(dplyr::any_of("padj"), ~stats::p.adjust(pvalue, p_adjust_method))) %>%
+
+  res[[3]] <- res[["Raw_tests"]] %>%
     dplyr::select(.data[["Variable"]], (2+length(levels)):dplyr::last_col())
 
+  # Rename the third element of the list to indicate the type of test and p-value adjustment method used
   names(res)[3] <- dplyr::case_when(nlevels(data[[group]]) == 2 & paired == FALSE ~ paste("MW", p_adjust_method, sep = "_"),
                                     nlevels(data[[group]]) == 2 & paired == TRUE ~ paste("WS", p_adjust_method, sep = "_"),
                                     nlevels(data[[group]]) > 2 & paired == FALSE ~ paste("KW", type, p_adjust_method, sep = "_"),
                                     nlevels(data[[group]]) > 2 & paired == TRUE ~ paste("FR", type, p_adjust_method, sep = "_"))
 
+  # If the user requested an Excel output, write the results to an Excel file
   if (excel) {
     writexl::write_xlsx(res, path = excel_path)
     return(res)

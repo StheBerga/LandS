@@ -115,7 +115,7 @@ requires a complete block design, where each subject must have
 exactly one observation for every level of the grouping variable.
 
 Missing subject-group combinations are not allowed, even when the
-miaaing observations do not contain any non-`NA` values.
+missing observations do not contain any non-`NA` values.
 
 A simple way to create a complete block design is:
 
