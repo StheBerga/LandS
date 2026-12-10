@@ -1,664 +1,251 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg
-   width="594mm"
-   height="420mm"
-   viewBox="0 0 2245.0394 1587.4016"
-   role="img"
-   aria-labelledby="title description"
-   version="1.1"
-   id="svg135"
-   sodipodi:docname="cont-var-test-flow.svg"
-   inkscape:version="1.1.2 (1:1.1+202205011111+08b2f3d93c)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:cc="http://creativecommons.org/ns#"
-   xmlns:dc="http://purl.org/dc/elements/1.1/">
-  <sodipodi:namedview
-     id="namedview137"
-     pagecolor="#ffffff"
-     bordercolor="#666666"
-     borderopacity="1.0"
-     inkscape:pageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     showgrid="false"
-     inkscape:zoom="0.87885424"
-     inkscape:cx="893.77734"
-     inkscape:cy="943.84252"
-     inkscape:window-width="1852"
-     inkscape:window-height="1043"
-     inkscape:window-x="68"
-     inkscape:window-y="520"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="g474237"
-     units="mm"
-     inkscape:document-units="mm" />
-  <title
-     id="title">cont_var_test() data flow</title>
-  <desc
-     id="description">After validating the inputs, the function branches by
-  the number of observed groups. With two groups, it uses Wilcoxon rank-sum
-  for unpaired data or Wilcoxon signed-rank for paired data. With three or more
-  groups, it uses Kruskal–Wallis for unpaired data or Friedman for paired data.
-  The function adjusts test p-values across outcomes. With three or more
-  groups, each outcome receives post-hoc comparisons only if its adjusted
-  omnibus p-value meets the threshold. Results include three tables and an
-  optional Excel export.</desc>
-  <defs
-     id="defs9">
-    <rect
-       x="1028.6948"
-       y="129.48779"
-       width="789.95691"
-       height="250.91318"
-       id="rect264171" />
-    <rect
-       x="1332.3206"
-       y="397.1105"
-       width="263.8233"
-       height="148.67906"
-       id="rect195899" />
-    <marker
-       id="arrow"
-       markerWidth="8"
-       markerHeight="8"
-       refX="7"
-       refY="4"
-       orient="auto"
-       markerUnits="userSpaceOnUse">
-      <path
-         d="M 0,0 8,4 0,8 Z"
-         fill="#62758a"
-         id="path4" />
-    </marker>
-    <style
-       id="style7">
-      text { font-family: &quot;DejaVu Sans&quot;, sans-serif; fill: #162a40; }
-      .title { font-size: 34px; font-weight: 700; }
-      .subtitle { font-size: 17px; fill: #496077; }
-      .label { font-size: 12px; font-weight: 700; letter-spacing: 1.4px; fill: #365772; }
-      .label-teal { fill: #176359; }
-      .heading { font-size: 19px; font-weight: 700; }
-      .body { font-size: 16px; fill: #334c62; }
-      .mono { font-family: &quot;DejaVu Sans Mono&quot;, monospace; font-size: 15px; }
-      .white { fill: #ffffff; }
-      .light { fill: #dce8f4; }
-      .card { fill: #ffffff; stroke: #c9d6e2; stroke-width: 1.5; }
-      .two { fill: #eef5ff; stroke: #afc8e8; stroke-width: 1.5; }
-      .multi { fill: #e9f6f2; stroke: #a7cec4; stroke-width: 1.5; }
-      .link { fill: none; stroke: #62758a; stroke-width: 2; stroke-linejoin: round; }
-      .arrow { marker-end: url(#arrow); }
-    </style>
-  </defs>
-  <!-- Connectors, laid behind the cards. -->
-  <metadata
-     id="metadata248031">
-    <rdf:RDF>
-      <cc:Work
-         rdf:about="">
-        <dc:title>cont_var_test() data flow</dc:title>
-      </cc:Work>
-    </rdf:RDF>
-  </metadata>
-  <g
-     id="g474389"
-     transform="translate(-36.083594,-13.736855)">
-    <g
-       id="g474237"
-       transform="translate(-32.948617,62.862192)">
-      <g
-         id="g480955">
-        <rect
-           width="1677.041"
-           height="1052.9589"
-           fill="#f7fafc"
-           id="rect11"
-           x="39.513157"
-           y="22.30555"
-           style="stroke-width:1.19335"
-           transform="translate(32.948617,-62.862192)" />
-        <g
-           id="g14378"
-           transform="translate(51.246897,-61.871183)">
-          <rect
-             x="60"
-             y="46"
-             width="6"
-             height="57"
-             rx="3"
-             fill="#268175"
-             id="rect13" />
-          <text
-             x="84"
-             y="70"
-             class="title"
-             id="text15">cont_var_test()</text>
-          <text
-             x="85"
-             y="98"
-             class="subtitle"
-             id="text17">Data flow and test selection</text>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1208 761" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;">
+    <g transform="matrix(1,0,0,1,-29.3418,-23.1308)">
+        <g transform="matrix(1,0,0,1,-51.7742,36.844)">
+            <g id="g474389">
+                <g id="g474237">
+                    <g id="g480955">
+                        <g id="g14378" transform="matrix(1,0,0,1,38.4352,-46.4034)">
+                            <path id="rect13" d="M49.5,36.75C49.5,35.508 48.492,34.5 47.25,34.5C46.008,34.5 45,35.508 45,36.75L45,75C45,76.242 46.008,77.25 47.25,77.25C48.492,77.25 49.5,76.242 49.5,75L49.5,36.75Z" style="fill:rgb(38,129,117);"/>
+                            <g id="text15" transform="matrix(1,0,0,1,63,52.5)">
+                                <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:25.5px;fill:rgb(22,42,64);">cont_var_test()</text>
+                            </g>
+                            <g id="text17" transform="matrix(1,0,0,1,63.75,73.5)">
+                                <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12.75px;fill:rgb(73,96,119);">Data ﬂow and test selection</text>
+                            </g>
+                        </g>
+                        <g id="path19" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M479.675,147.809L479.675,164.264" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="path21" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M480.887,283.633L480.887,301.583" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="path23" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M480.887,341.972L480.887,359.174M248.387,359.174L713.387,359.174" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="path25" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M248.387,359.174L248.387,377.124" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="path27" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M713.387,359.174L713.387,377.124" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="path29" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M248.387,457.9L248.387,478.842" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="path31" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M713.387,457.9L713.387,478.842" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="path33" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M713.387,530.449L713.387,549.148" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="path35" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M713.387,608.982L713.387,622.445M615.887,622.445L810.888,622.445" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="path37" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M615.887,622.445L615.887,638.899" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="path39" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M810.888,622.445L810.888,638.899" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="path43" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M615.887,688.262L615.887,711.448L810.888,711.448L810.888,688.262" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="path45" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M713.387,711.448L480.887,711.448L480.887,730.146" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;"/>
+                        </g>
+                        <g id="g14352" transform="matrix(1,0,0,1,38.4352,-48.418)">
+                            <path id="rect49" d="M675,105.75C675,100.783 670.967,96.75 666,96.75L264,96.75C259.033,96.75 255,100.783 255,105.75L255,138.75C255,143.717 259.033,147.75 264,147.75L666,147.75C670.967,147.75 675,143.717 675,138.75L675,105.75Z" style="fill:white;stroke:rgb(201,214,226);stroke-width:1.12px;stroke-linejoin:miter;"/>
+                            <g id="text51" transform="matrix(1,0,0,1,464.937,115.5)">
+                                <text x="-17.014px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:9px;fill:rgb(54,87,114);">I<tspan x="-13.904px -6.861px -1.216px 5.537px 11.873px " y="0px 0px 0px 0px 0px ">NPUTS</tspan></text>
+                            </g>
+                            <g transform="matrix(1,0,0,1,464.704,132.75)">
+                                <g id="text53">
+                                    <text x="-179.666px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(51,76,98);">Data, variables, grouping, pairing and statistical tests options</text>
+                                </g>
+                            </g>
+                        </g>
+                        <g id="rect55" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M688.454,175.16C688.454,170.199 684.426,166.172 679.465,166.172L277.982,166.172C273.021,166.172 268.994,170.199 268.994,175.16L268.994,273.506C268.994,278.467 273.021,282.494 277.982,282.494L679.465,282.494C684.426,282.494 688.454,278.467 688.454,273.506L688.454,175.16Z" style="fill:white;stroke:rgb(201,214,226);stroke-width:1.12px;stroke-linejoin:miter;"/>
+                        </g>
+                        <g id="text57" transform="matrix(1,0,0,1,503.435,138.097)">
+                            <text x="-55.434px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:14.25px;fill:rgb(22,42,64);">Validate inputs</text>
+                        </g>
+                        <g id="text59" transform="matrix(1,0,0,1,503.435,155.347)">
+                            <text x="-142.772px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(51,76,98);">Check variables, grouping and paired IDs validity</text>
+                        </g>
+                        <g id="rect61" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M624.974,321.768C624.974,310.592 615.9,301.518 604.724,301.518L352.724,301.518C341.547,301.518 332.474,310.592 332.474,321.768C332.474,332.944 341.547,342.018 352.724,342.018L604.724,342.018C615.9,342.018 624.974,332.944 624.974,321.768Z" style="fill:rgb(30,59,88);"/>
+                        </g>
+                        <g id="text63" transform="matrix(1,0,0,1,503.435,279.872)">
+                            <text x="-120.481px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:14.25px;fill:white;">How many groups are observed?</text>
+                        </g>
+                        <g id="rect65" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M433.724,386.268C433.724,381.301 429.691,377.268 424.724,377.268L67.724,377.268C62.756,377.268 58.724,381.301 58.724,386.268L58.724,449.268C58.724,454.235 62.756,458.268 67.724,458.268L424.724,458.268C429.691,458.268 433.724,454.235 433.724,449.268L433.724,386.268Z" style="fill:rgb(238,245,255);stroke:rgb(175,200,232);stroke-width:1.12px;stroke-linejoin:miter;"/>
+                        </g>
+                        <g id="text67" transform="matrix(1,0,0,1,101.435,350.372)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:9px;fill:rgb(54,87,114);">T<tspan x="6.335px 14.596px 22.131px 25.223px 32.06px 38.395px 45.93px 52.683px 58.329px " y="0px 0px 0px 0px 0px 0px 0px 0px 0px ">WO GROUPS</tspan></text>
+                        </g>
+                        <g id="text69" transform="matrix(1,0,0,1,101.435,370.622)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:14.25px;fill:rgb(22,42,64);">Test each variable</text>
+                        </g>
+                        <g id="text71" transform="matrix(1,0,0,1,101.435,389.372)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:12px;fill:rgb(51,76,98);">Unpaired</text>
+                            <text x="59.859px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(51,76,98);">· Wilcoxon Rank Sum Test</text>
+                        </g>
+                        <g id="text73" transform="matrix(1,0,0,1,101.435,404.372)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:12px;fill:rgb(51,76,98);">Paired</text>
+                            <text x="42.551px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(51,76,98);">· Wilcoxon Signed Rank Test after matching IDs</text>
+                        </g>
+                        <g id="rect75" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M898.724,386.268C898.724,381.301 894.691,377.268 889.724,377.268L532.724,377.268C527.756,377.268 523.724,381.301 523.724,386.268L523.724,449.268C523.724,454.235 527.756,458.268 532.724,458.268L889.724,458.268C894.691,458.268 898.724,454.235 898.724,449.268L898.724,386.268Z" style="fill:rgb(233,246,242);stroke:rgb(167,206,196);stroke-width:1.12px;stroke-linejoin:miter;"/>
+                        </g>
+                        <g id="text77" transform="matrix(1,0,0,1,566.435,350.372)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:9px;fill:rgb(23,99,89);">T<tspan x="6.335px 13.484px 19.819px 25.351px 30.882px 33.974px 41.509px 47.845px 50.937px 59.233px 66.768px 73.103px 78.635px 81.727px 88.563px 94.899px 102.434px 109.187px 114.832px " y="0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px ">HREE OR MORE GROUPS</tspan></text>
+                        </g>
+                        <g id="text79" transform="matrix(1,0,0,1,566.435,370.622)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:14.25px;fill:rgb(22,42,64);">Run an omnibus test for each variable</text>
+                        </g>
+                        <g id="text81" transform="matrix(1,0,0,1,566.435,389.372)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:12px;fill:rgb(51,76,98);">Unpaired</text>
+                            <text x="59.859px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(51,76,98);">· Kruskal-Wallis Rank Sum Test</text>
+                        </g>
+                        <g id="text83" transform="matrix(1,0,0,1,566.435,404.372)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:12px;fill:rgb(51,76,98);">Paired</text>
+                            <text x="42.551px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(51,76,98);">· Friedman Rank Sum Test</text>
+                        </g>
+                        <g id="rect85" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M433.724,488.268C433.724,483.301 429.691,479.268 424.724,479.268L67.724,479.268C62.756,479.268 58.724,483.301 58.724,488.268L58.724,522.018C58.724,526.985 62.756,531.018 67.724,531.018L424.724,531.018C429.691,531.018 433.724,526.985 433.724,522.018L433.724,488.268Z" style="fill:rgb(238,245,255);stroke:rgb(175,200,232);stroke-width:1.12px;stroke-linejoin:miter;"/>
+                        </g>
+                        <g id="text87" transform="matrix(1,0,0,1,101.435,453.872)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:14.25px;fill:rgb(22,42,64);">Adjust Wilcoxon p-values</text>
+                        </g>
+                        <g id="text89" transform="matrix(1,0,0,1,101.435,471.122)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(51,76,98);">Adjustment is across variables</text>
+                        </g>
+                        <g id="rect91" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M898.724,488.268C898.724,483.301 894.691,479.268 889.724,479.268L532.724,479.268C527.756,479.268 523.724,483.301 523.724,488.268L523.724,522.018C523.724,526.985 527.756,531.018 532.724,531.018L889.724,531.018C894.691,531.018 898.724,526.985 898.724,522.018L898.724,488.268Z" style="fill:rgb(233,246,242);stroke:rgb(167,206,196);stroke-width:1.12px;stroke-linejoin:miter;"/>
+                        </g>
+                        <g id="text93" transform="matrix(1,0,0,1,566.435,453.872)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:14.25px;fill:rgb(22,42,64);">Adjust omnibus p-values</text>
+                        </g>
+                        <g id="text95" transform="matrix(1,0,0,1,566.435,471.122)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(51,76,98);">Adjustment is across variables</text>
+                        </g>
+                        <g id="rect109" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M898.724,558.768C898.724,553.801 894.691,549.768 889.724,549.768L532.724,549.768C527.756,549.768 523.724,553.801 523.724,558.768L523.724,600.768C523.724,605.735 527.756,609.768 532.724,609.768L889.724,609.768C894.691,609.768 898.724,605.735 898.724,600.768L898.724,558.768Z" style="fill:rgb(233,246,242);stroke:rgb(167,206,196);stroke-width:1.12px;stroke-linejoin:miter;"/>
+                        </g>
+                        <g id="text111" transform="matrix(1,0,0,1,735.935,526.622)">
+                            <text x="-135.591px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:14.25px;fill:rgb(22,42,64);">Omnibus.padj ≤ omnibus_threshold?</text>
+                        </g>
+                        <g id="text113" transform="matrix(1,0,0,1,735.935,546.122)">
+                            <text x="-168.777px" y="0px" style="font-family:'Monaco';font-size:11.25px;fill:rgb(51,76,98);">Post-hoc test only when omnibus test is signiﬁcant</text>
+                        </g>
+                        <g id="rect115" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M703.724,648.768C703.724,643.801 699.691,639.768 694.724,639.768L532.724,639.768C527.756,639.768 523.724,643.801 523.724,648.768L523.724,680.268C523.724,685.235 527.756,689.268 532.724,689.268L694.724,689.268C699.691,689.268 703.724,685.235 703.724,680.268L703.724,648.768Z" style="fill:rgb(233,246,242);stroke:rgb(167,206,196);stroke-width:1.12px;stroke-linejoin:miter;"/>
+                        </g>
+                        <g id="text117" transform="matrix(1,0,0,1,561.935,610.622)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:9px;fill:rgb(23,99,89);">Y<tspan x="6.305px 11.836px " y="0px 0px ">ES</tspan></text>
+                        </g>
+                        <g id="text119" transform="matrix(1,0,0,1,561.935,628.622)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(51,76,98);">Run post-hoc comparisons</text>
+                        </g>
+                        <g id="rect121" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M898.724,648.768C898.724,643.801 894.691,639.768 889.724,639.768L727.724,639.768C722.757,639.768 718.724,643.801 718.724,648.768L718.724,680.268C718.724,685.235 722.757,689.268 727.724,689.268L889.724,689.268C894.691,689.268 898.724,685.235 898.724,680.268L898.724,648.768Z" style="fill:white;stroke:rgb(201,214,226);stroke-width:1.12px;stroke-linejoin:miter;"/>
+                        </g>
+                        <g id="text123" transform="matrix(1,0,0,1,756.935,610.622)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:9px;fill:rgb(54,87,114);">N<tspan x="7.043px " y="0px ">O</tspan></text>
+                        </g>
+                        <g id="text125" transform="matrix(1,0,0,1,756.935,628.622)">
+                            <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(51,76,98);">Pairwise p-values stay NA</text>
+                        </g>
+                        <g id="rect127" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M732.224,740.268C732.224,735.301 728.191,731.268 723.224,731.268L234.224,731.268C229.256,731.268 225.224,735.301 225.224,740.268L225.224,785.268C225.224,790.235 229.256,794.268 234.224,794.268L723.224,794.268C728.191,794.268 732.224,790.235 732.224,785.268L732.224,740.268Z" style="fill:rgb(30,59,88);"/>
+                        </g>
+                        <g id="text129" transform="matrix(1,0,0,1,503.435,705.872)">
+                            <text x="-70.746px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:14.25px;fill:white;">Return three tables</text>
+                        </g>
+                        <g id="text131" transform="matrix(1,0,0,1,503.435,723.121)">
+                            <text x="-134.725px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(220,232,244);">Raw results · formatted results · p-values only</text>
+                        </g>
+                        <g id="text133" transform="matrix(1,0,0,1,503.435,738.121)">
+                            <text x="-62.936px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(220,232,244);">Optional Excel export</text>
+                        </g>
+                        <g transform="matrix(1,0,0,1,503.593,185.944)">
+                            <g id="text59-3">
+                                <text x="-174.249px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(51,76,98);">p_adjust_method is automatically set to FDR if not provided</text>
+                            </g>
+                        </g>
+                        <g id="path138709" transform="matrix(1,0,0,1,24.7115,-47.1466)">
+                            <path d="M245.807,531.591L245.807,710.278L480.887,711.448" style="fill:none;fill-rule:nonzero;stroke:rgb(98,117,138);stroke-width:1.5px;stroke-linejoin:miter;"/>
+                        </g>
+                        <g id="g248270" transform="matrix(1,0,0,1,149.796,146.088)">
+                            <path id="rect97" d="M1033.66,172.814C1033.66,169.209 1030.73,166.283 1027.12,166.283L815.405,166.283C811.8,166.283 808.874,169.209 808.874,172.814L808.874,285.352C808.874,288.957 811.8,291.883 815.405,291.883L1027.12,291.883C1030.73,291.883 1033.66,288.957 1033.66,285.352L1033.66,172.814Z" style="fill:rgb(247,250,252);stroke:rgb(169,186,203);stroke-width:1.14px;stroke-linejoin:miter;stroke-dasharray:4,4;"/>
+                            <g id="g212002" transform="matrix(1,0,0,1,88.5522,-11.0507)">
+                                <g id="text99" transform="matrix(1,0,0,1,733.63,197.029)">
+                                    <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:9px;fill:rgb(54,87,114);">I<tspan x="3.11px 10.153px 13.245px 19.04px 26.575px 32.911px 40.059px 43.152px 48.797px 55.55px 58.66px 64.995px 70.527px 77.789px 80.882px 86.677px 93.012px 99.765px 106.808px 113.346px 120.494px 126.025px " y="0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px ">N BOTH PAIRED BRANCHES</tspan></text>
+                                </g>
+                                <g id="text195897" transform="matrix(1,0,0,1,-264.749,-93.7005)">
+                                    <g transform="matrix(1,0,0,1,999.24,308.451)">
+                                        <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(22,42,64);">If a subject is missing a</text>
+                                    </g>
+                                    <g transform="matrix(1,0,0,1,999.24,323.451)">
+                                        <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(22,42,64);">measurement, exclude that</text>
+                                    </g>
+                                    <g transform="matrix(1,0,0,1,999.24,338.451)">
+                                        <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(22,42,64);">subject for the aﬀected variable.</text>
+                                    </g>
+                                    <g transform="matrix(1,0,0,1,999.24,368.451)">
+                                        <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(22,42,64);">Their other variables can still</text>
+                                    </g>
+                                    <g transform="matrix(1,0,0,1,999.24,383.451)">
+                                        <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:12px;fill:rgb(22,42,64);">be included.</text>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                        <g id="g480804">
+                            <path id="rect248460" d="M1289.04,57.817C1289.04,51.089 1283.57,45.627 1276.85,45.627L775.434,45.627C768.706,45.627 763.243,51.089 763.243,57.817L763.243,217.903C763.243,224.631 768.706,230.093 775.434,230.093L1276.85,230.093C1283.57,230.093 1289.04,224.631 1289.04,217.903L1289.04,57.817Z" style="fill:rgb(30,59,88);"/>
+                            <g id="text264169">
+                                <g transform="matrix(1,0,0,1,771.521,109.503)">
+                                    <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:14px;fill:white;">paired     Omnibus test       Available post-hoc tests (type)</text>
+                                </g>
+                                <g transform="matrix(1,0,0,1,771.521,127.003)">
+                                    <text x="0px" y="0px" style="font-family:'AppleSymbols', 'Apple Symbols';font-size:14px;fill:white;">━━━━━━</text>
+                                    <text x="58.406px" y="0px" style="font-family:'AppleSymbols', 'Apple Symbols';font-size:14px;fill:white;">━━━━━━━━━━━━</text>
+                                    <text x="166.36px" y="0px" style="font-family:'AppleSymbols', 'Apple Symbols';font-size:14px;fill:white;">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</text>
+                                </g>
+                                <g transform="matrix(1,0,0,1,771.521,144.503)">
+                                    <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:14px;fill:white;">TRUE      Friedman            Exact all-pairs, Conover, Nemenyi,</text>
+                                </g>
+                                <g transform="matrix(1,0,0,1,771.521,162.003)">
+                                    <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:14px;fill:white;">Miller, and paired Wilcoxon signed-rank</text>
+                                </g>
+                                <g transform="matrix(1,0,0,1,771.521,179.503)">
+                                    <text x="0px" y="0px" style="font-family:'AppleSymbols', 'Apple Symbols';font-size:14px;fill:white;">──────</text>
+                                    <text x="53.977px" y="0px" style="font-family:'AppleSymbols', 'Apple Symbols';font-size:14px;fill:white;">────────────</text>
+                                    <text x="161.93px" y="0px" style="font-family:'AppleSymbols', 'Apple Symbols';font-size:14px;fill:white;">──────────────────────────────────</text>
+                                </g>
+                                <g transform="matrix(1,0,0,1,771.521,197.003)">
+                                    <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:14px;fill:white;">FALSE     Kruskal–Wallis    Dunn, Conover, Nemenyi, and</text>
+                                </g>
+                                <g transform="matrix(1,0,0,1,771.521,214.503)">
+                                    <text x="0px" y="0px" style="font-family:'LucidaGrande', 'Lucida Grande', sans-serif;font-weight:500;font-size:14px;fill:white;">pairwise Wilcoxon rank-sum/Mann–Whitney U</text>
+                                </g>
+                            </g>
+                            <g id="text295561">
+                            </g>
+                            <g id="text327725">
+                            </g>
+                            <g transform="matrix(1,0,0,1,888.152,76.3786)">
+                                <g id="text441911">
+                                    <text x="0px" y="0px" style="font-family:'LucidaGrande-Bold', 'Lucida Grande', sans-serif;font-weight:600;font-size:16px;fill:white;">Tests for three or more groups</text>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
         </g>
-        <path
-           d="m 639.56618,197.07901 v 21.93922"
-           class="arrow"
-           id="path19"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <path
-           d="M 641.18333,378.17761 V 402.1113"
-           class="arrow"
-           id="path21"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <path
-           d="m 641.18333,455.96211 v 22.93646 m -310,0 h 619.99999"
-           id="path23"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <path
-           d="m 331.18333,478.89857 v 23.93369"
-           class="arrow"
-           id="path25"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <path
-           d="m 951.18332,478.89857 v 23.93369"
-           class="arrow"
-           id="path27"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <path
-           d="m 331.18333,610.53387 v 27.92264"
-           class="arrow"
-           id="path29"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <path
-           d="m 951.18332,610.53387 v 27.92264"
-           class="arrow"
-           id="path31"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <path
-           d="m 951.18332,707.26588 v 24.93093"
-           class="arrow"
-           id="path33"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <path
-           d="m 951.18332,811.97578 v 17.95027 m -129.99999,0 h 260.00007"
-           id="path35"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <path
-           d="m 821.18333,829.92605 v 21.93922"
-           class="arrow"
-           id="path37"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <path
-           d="m 1081.1834,829.92605 v 21.93922"
-           class="arrow"
-           id="path39"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <path
-           d="m 821.18333,917.68292 v 30.91435 h 260.00007 v -30.91435"
-           id="path43"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <path
-           d="M 951.18332,948.59727 H 641.18333 v 24.93093"
-           class="arrow"
-           id="path45"
-           style="fill:none;stroke:#62758a;stroke-width:1.99724;stroke-linejoin:round"
-           transform="translate(32.948617,-62.862192)" />
-        <g
-           id="g14352"
-           transform="translate(51.246897,-64.557328)">
-          <rect
-             x="340"
-             y="129"
-             width="560"
-             height="68"
-             rx="12"
-             class="card"
-             id="rect49" />
-          <text
-             x="620"
-             y="154"
-             class="label"
-             text-anchor="middle"
-             id="text51">INPUTS</text>
-          <text
-             x="619.60547"
-             y="177"
-             class="body"
-             text-anchor="middle"
-             id="text53"><tspan
-               id="tspan3678"
-               x="619.60547"
-               y="177"
-               sodipodi:role="line">Data, variables, grouping, pairing and statistical tests options</tspan></text>
-        </g>
-        <rect
-           x="358.65836"
-           y="221.5623"
-           width="559.27985"
-           height="155.09654"
-           rx="11.984569"
-           class="card"
-           id="rect55"
-           transform="translate(32.948617,-62.862192)" />
-        <text
-           x="638.29828"
-           y="246.99101"
-           class="heading"
-           text-anchor="middle"
-           id="text57"
-           transform="translate(32.948617,-62.862192)">Validate inputs</text>
-        <text
-           x="638.29828"
-           y="269.99103"
-           class="body"
-           text-anchor="middle"
-           id="text59"
-           transform="translate(32.948617,-62.862192)">Check variables, grouping and paired IDs validity</text>
-        <rect
-           x="443.29828"
-           y="402.02423"
-           width="390"
-           height="54"
-           rx="27"
-           fill="#1e3b58"
-           id="rect61"
-           transform="translate(32.948617,-62.862192)" />
-        <text
-           x="638.29828"
-           y="436.02423"
-           class="heading white"
-           text-anchor="middle"
-           id="text63"
-           transform="translate(32.948617,-62.862192)">How many groups are observed?</text>
-        <rect
-           x="78.298286"
-           y="503.02423"
-           width="500"
-           height="108"
-           rx="12"
-           class="two"
-           id="rect65"
-           transform="translate(32.948617,-62.862192)" />
-        <text
-           x="102.29829"
-           y="530.02423"
-           class="label"
-           id="text67"
-           transform="translate(32.948617,-62.862192)">TWO GROUPS</text>
-        <text
-           x="102.29829"
-           y="557.02423"
-           class="heading"
-           id="text69"
-           transform="translate(32.948617,-62.862192)">Test each variable</text>
-        <text
-           x="102.29829"
-           y="582.02423"
-           class="body"
-           id="text71"
-           transform="translate(32.948617,-62.862192)"><tspan
-   style="font-weight:bold"
-   id="tspan29675">Unpaired</tspan> · Wilcoxon Rank Sum Test</text>
-        <text
-           x="102.29829"
-           y="602.02423"
-           class="body"
-           id="text73"
-           transform="translate(32.948617,-62.862192)"><tspan
-   style="font-weight:bold"
-   id="tspan31837">Paired</tspan> · Wilcoxon Signed Rank Test after matching IDs</text>
-        <rect
-           x="698.29828"
-           y="503.02423"
-           width="500"
-           height="108"
-           rx="12"
-           class="multi"
-           id="rect75"
-           transform="translate(32.948617,-62.862192)" />
-        <text
-           x="722.29828"
-           y="530.02423"
-           class="label label-teal"
-           id="text77"
-           transform="translate(32.948617,-62.862192)">THREE OR MORE GROUPS</text>
-        <text
-           x="722.29828"
-           y="557.02423"
-           class="heading"
-           id="text79"
-           transform="translate(32.948617,-62.862192)">Run an omnibus test for each variable</text>
-        <text
-           x="722.29828"
-           y="582.02423"
-           class="body"
-           id="text81"
-           transform="translate(32.948617,-62.862192)"><tspan
-   style="font-weight:bold"
-   id="tspan34749">Unpaired</tspan> · Kruskal-Wallis Rank Sum Test</text>
-        <text
-           x="722.29828"
-           y="602.02423"
-           class="body"
-           id="text83"
-           transform="translate(32.948617,-62.862192)"><tspan
-   style="font-weight:bold"
-   id="tspan36289">Paired</tspan> · Friedman Rank Sum Test</text>
-        <rect
-           x="78.298286"
-           y="639.02423"
-           width="500"
-           height="69"
-           rx="12"
-           class="two"
-           id="rect85"
-           transform="translate(32.948617,-62.862192)" />
-        <text
-           x="102.29829"
-           y="668.02423"
-           class="heading"
-           id="text87"
-           transform="translate(32.948617,-62.862192)">Adjust Wilcoxon p-values</text>
-        <text
-           x="102.29829"
-           y="691.02423"
-           class="body"
-           id="text89"
-           transform="translate(32.948617,-62.862192)">Adjustment is across variables</text>
-        <rect
-           x="698.29828"
-           y="639.02423"
-           width="500"
-           height="69"
-           rx="12"
-           class="multi"
-           id="rect91"
-           transform="translate(32.948617,-62.862192)" />
-        <text
-           x="722.29828"
-           y="668.02423"
-           class="heading"
-           id="text93"
-           transform="translate(32.948617,-62.862192)">Adjust omnibus p-values</text>
-        <text
-           x="722.29828"
-           y="691.02423"
-           class="body"
-           id="text95"
-           transform="translate(32.948617,-62.862192)">Adjustment is across variables</text>
-        <rect
-           x="698.29828"
-           y="733.02423"
-           width="500"
-           height="80"
-           rx="12"
-           class="multi"
-           id="rect109"
-           transform="translate(32.948617,-62.862192)" />
-        <text
-           x="948.29834"
-           y="765.02423"
-           class="heading"
-           text-anchor="middle"
-           id="text111"
-           transform="translate(32.948617,-62.862192)">Omnibus.padj ≤ omnibus_threshold?</text>
-        <text
-           x="948.29834"
-           y="791.02423"
-           class="body mono"
-           text-anchor="middle"
-           id="text113"
-           transform="translate(32.948617,-62.862192)">Post-hoc test only when omnibus test is significant</text>
-        <rect
-           x="698.29828"
-           y="853.02423"
-           width="240"
-           height="66"
-           rx="12"
-           class="multi"
-           id="rect115"
-           transform="translate(32.948617,-62.862192)" />
-        <text
-           x="716.29828"
-           y="877.02423"
-           class="label label-teal"
-           id="text117"
-           transform="translate(32.948617,-62.862192)">YES</text>
-        <text
-           x="716.29828"
-           y="901.02423"
-           class="body"
-           id="text119"
-           transform="translate(32.948617,-62.862192)">Run post-hoc comparisons</text>
-        <rect
-           x="958.29834"
-           y="853.02423"
-           width="240"
-           height="66"
-           rx="12"
-           class="card"
-           id="rect121"
-           transform="translate(32.948617,-62.862192)" />
-        <text
-           x="976.29834"
-           y="877.02423"
-           class="label"
-           id="text123"
-           transform="translate(32.948617,-62.862192)">NO</text>
-        <text
-           x="976.29834"
-           y="901.02423"
-           class="body"
-           id="text125"
-           transform="translate(32.948617,-62.862192)">Pairwise p-values stay NA</text>
-        <rect
-           x="300.29828"
-           y="975.02423"
-           width="676"
-           height="84"
-           rx="12"
-           fill="#1e3b58"
-           id="rect127"
-           transform="translate(32.948617,-62.862192)" />
-        <text
-           x="638.29828"
-           y="1004.0243"
-           class="heading white"
-           text-anchor="middle"
-           id="text129"
-           transform="translate(32.948617,-62.862192)">Return three tables</text>
-        <text
-           x="638.29828"
-           y="1027.0242"
-           class="body light"
-           text-anchor="middle"
-           id="text131"
-           transform="translate(32.948617,-62.862192)">Raw results · formatted results · p-values only</text>
-        <text
-           x="638.29828"
-           y="1047.0242"
-           class="body light"
-           text-anchor="middle"
-           id="text133"
-           transform="translate(32.948617,-62.862192)">Optional Excel export</text>
-        <text
-           x="1112.5165"
-           y="343.37332"
-           class="body"
-           text-anchor="middle"
-           id="text59-3"
-           style="font-size:16px;font-family:'DejaVu Sans', sans-serif;white-space:pre;inline-size:485.497;fill:#334c62"
-           transform="translate(-441.05876,-95.448027)"
-           xml:space="preserve"><tspan
-             x="1112.5165"
-             y="343.37332"
-             id="tspan481051">p_adjust_method is automatically set to FDR if not provided</tspan></text>
-        <path
-           style="fill:none;stroke:#62758a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
-           d="M 327.74312,708.78758 V 947.038 l 313.44021,1.55927"
-           id="path138709"
-           transform="translate(32.948617,-62.862192)" />
-        <g
-           id="g248270"
-           transform="translate(199.72828,194.78429)">
-          <rect
-             x="1078.4982"
-             y="221.71051"
-             width="299.71069"
-             height="167.46727"
-             rx="8.7083006"
-             fill="#f7fafc"
-             stroke="#a9bacb"
-             stroke-width="1.51586"
-             stroke-dasharray="4, 4"
-             id="rect97"
-             style="stroke:#1e3b58;stroke-width:2.016;stroke-miterlimit:4;stroke-dasharray:5.31975, 5.31975;stroke-dashoffset:0;stroke-opacity:1" />
-          <g
-             id="g212002"
-             transform="translate(118.06961,-14.73429)">
-            <text
-               x="978.17285"
-               y="262.7059"
-               class="label"
-               id="text99">IN BOTH PAIRED BRANCHES</text>
-            <text
-               xml:space="preserve"
-               id="text195897"
-               style="font-size:16px;line-height:1.25;font-family:sans-serif;white-space:pre;shape-inside:url(#rect195899);fill:#162a40"
-               transform="translate(-352.99902,-124.93402)"><tspan
-                 x="1332.3203"
-                 y="411.26758"
-                 id="tspan481053">If a subject is missing a 
-</tspan><tspan
-                 x="1332.3203"
-                 y="431.26758"
-                 id="tspan481055">measurement, exclude that 
-</tspan><tspan
-                 x="1332.3203"
-                 y="451.26758"
-                 id="tspan481057">subject for the affected variable. 
-</tspan><tspan
-                 x="1332.3203"
-                 y="471.26758"
-                 id="tspan481059">
-</tspan><tspan
-                 x="1332.3203"
-                 y="491.26758"
-                 id="tspan481061">Their other variables can still 
-</tspan><tspan
-                 x="1332.3203"
-                 y="511.26758"
-                 id="tspan481063">be included.
-</tspan><tspan
-                 x="1332.3203"
-                 y="531.26758"
-                 id="tspan481065">
-</tspan></text>
-          </g>
-        </g>
-        <g
-           id="g480804">
-          <rect
-             style="fill:#1e3b58;fill-opacity:1;fill-rule:evenodd;stroke-width:1.023"
-             id="rect248460"
-             width="701.05695"
-             height="245.95502"
-             x="1017.6578"
-             y="60.835922"
-             rx="16.253941" />
-          <text
-             xml:space="preserve"
-             id="text264169"
-             style="font-size:16px;line-height:1.25;font-family:sans-serif;white-space:pre;shape-inside:url(#rect264171);fill:#ffffff"><tspan
-               x="1028.6953"
-               y="146.00394"
-               id="tspan481069"><tspan
-                 style="font-size:18.6667px"
-                 id="tspan481067">paired     Omnibus test       Available post-hoc tests (type)     
-</tspan></tspan><tspan
-               x="1028.6953"
-               y="169.33731"
-               id="tspan481073"><tspan
-                 style="font-size:18.6667px"
-                 id="tspan481071">━━━━━━   ━━━━━━━━━━━━    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-</tspan></tspan><tspan
-               x="1028.6953"
-               y="192.67068"
-               id="tspan481077"><tspan
-                 style="font-size:18.6667px"
-                 id="tspan481075">TRUE      Friedman            Exact all-pairs, Conover, Nemenyi,
-</tspan></tspan><tspan
-               x="1028.6953"
-               y="216.00406"
-               id="tspan481081"><tspan
-                 style="font-size:18.6667px"
-                 id="tspan481079">                                         Miller, and paired Wilcoxon signed-rank
-</tspan></tspan><tspan
-               x="1028.6953"
-               y="239.33743"
-               id="tspan481085"><tspan
-                 style="font-size:18.6667px"
-                 id="tspan481083"> ──────  ────────────    ────────────────────────────────── 
-</tspan></tspan><tspan
-               x="1028.6953"
-               y="262.67081"
-               id="tspan481089"><tspan
-                 style="font-size:18.6667px"
-                 id="tspan481087">FALSE     Kruskal–Wallis    Dunn, Conover, Nemenyi, and 
-</tspan></tspan><tspan
-               x="1028.6953"
-               y="286.00418"
-               id="tspan481093"><tspan
-   style="font-size:18.6667px"
-   id="tspan481091">                                        pairwise Wilcoxon rank-sum/Mann–Whitney U</tspan>
-</tspan></text>
-          <text
-             xml:space="preserve"
-             style="font-size:16px;line-height:1.25;font-family:sans-serif"
-             x="1029.5461"
-             y="141.02972"
-             id="text295561"><tspan
-               sodipodi:role="line"
-               id="tspan295559"
-               x="1029.5461"
-               y="141.02972"> </tspan></text>
-          <text
-             xml:space="preserve"
-             style="font-size:16px;line-height:1.25;font-family:sans-serif"
-             x="1029.6808"
-             y="200.52826"
-             id="text327725"><tspan
-               sodipodi:role="line"
-               id="tspan327723"
-               x="1029.6808"
-               y="200.52826">   </tspan></text>
-          <text
-             xml:space="preserve"
-             style="font-size:21.3333px;line-height:1.25;font-family:sans-serif"
-             x="1184.2021"
-             y="101.8381"
-             id="text441911"><tspan
-               sodipodi:role="line"
-               id="tspan441909"
-               x="1184.2021"
-               y="101.8381"
-               style="font-weight:bold;font-size:21.3333px;fill:#ffffff">Tests for three or more groups</tspan></text>
-        </g>
-      </g>
     </g>
-  </g>
 </svg>
