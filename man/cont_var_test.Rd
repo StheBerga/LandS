@@ -13,7 +13,7 @@ cont_var_test(
   statistic = "{mean} ({sd})",
   id = "ID",
   num_dec = 2,
-  overall_threshold = 0.1,
+  omnibus_threshold = 0.1,
   p_adjust_method = NULL,
   excel = FALSE,
   excel_path = "Results.xlsx",
@@ -21,16 +21,20 @@ cont_var_test(
 )
 }
 \arguments{
-\item{data}{dataframe containing the variables to test.}
+\item{data}{A base `data.frame` containing the variables to test. Tibbles
+are not supported; convert them with `as.data.frame()` before calling the
+function.}
 
 \item{variables}{Character vector with the names of continuous numeric
-variables to test.}
+variables to test. Every named column must exist in `data` and be numeric.}
 
-\item{paired}{Logical. If `TRUE`, observations are treated as paired or
-repeated measures across levels of group. (Default=`FALSE`).}
+\item{paired}{A single logical value. If `TRUE`, observations are treated as
+paired or repeated measures across levels of `group`. Defaults to `FALSE`.}
 
 \item{group}{Character string giving the name of the grouping variable.
-This column must be a factor with at least two levels.}
+This column must exist in `data` and be a factor with at least two observed
+levels. Group labels cannot contain the exact substring `" vs "`
+(with a space on each side).}
 
 \item{type}{Choose the posthoc test to perform when `levels(group)>2`.
 The function supports all the tests from the `PMCMRplus` package,
@@ -42,15 +46,25 @@ and the Dunn's All-Pairs Rank Comparison Test when `paired=FALSE`.}
 Format is defined by `gtsummary` package.}
 
 \item{id}{Character string giving the name of the subject identifier column,
-required when `paired = TRUE`. Default = "ID".}
+required when `paired = TRUE`. For paired analyses, the column must exist
+in `data` and contain a non-missing ID for every row. Defaults to `"ID"`.}
 
 \item{num_dec}{Decimal number for summary statistics (Default = 2).}
 
-\item{overall_threshold}{Sets a threhold to not perform posthoc comparisons when the overall test's raw p-value is over (Default = 0.1).}
+\item{omnibus_threshold}{Threshold below which post-hoc comparisons are
+performed, based on the adjusted omnibus p-value. Defaults to `0.1`.}
 
-\item{p_adjust_method}{Character string specifying the multiplicity
-adjustment method used for overall and post-hoc tests. Supports all adjustment methods passed to `stats::p.adjust.method`.
-Passed to the `PMCMRplus` post-hoc test functions. If `NULL` (Default), "fdr" is used.}
+\item{p_adjust_method}{Method used to adjust omnibus or two-group
+p-values across variables. Accepts the methods in `stats::p.adjust.methods`
+and uses `"fdr"` when `NULL` (the default).
+For post-hoc tests that support a choice of adjustment method, the
+same method is applied to the pairwise comparisons within each
+variable. Use `"none"` to skip these adjustments.
+Nemenyi tests always use their built-in single-step adjustment.
+Miller's test uses its own chi-squared reference distribution
+without an additional p-value adjustment. For both tests,
+`p_adjust_method` still affects which variables qualify for
+post-hoc testing through `omnibus_threshold`.}
 
 \item{excel}{Logical. If `TRUE`, writes the result list to an Excel workbook
 with one sheet per result table (Default = `FALSE`).}
@@ -65,10 +79,13 @@ A named list of data frames. The exact elements depend on the selected test:
   \item{Raw_tests}{Summary statistics and unformatted p-values.}
   \item{Form_tests}{Summary statistics and formatted p-values.}
   \item{MW or WS _type}{Raw and adjusted p-values; returned for two-group analyses.}
-  \item{FR or KW _type_p_adjust_method}{Global test with raw and adjusted p-values,
-  adjusted p-values for post-hoc comparisons; returned for analyses with more than two groups.}
+  \item{FR or KW _type_p_adjust_method}{Raw and adjusted omnibus p-values
+  and post-hoc p-values for analyses with more than two groups.}
 }
-The name of the last data frame is given by the overall test, `type` of post-hoc comparisons if performed, and `p_adjust_method`
+The last data frame's name includes the test, the post-hoc `type` for
+analyses with more than two groups, and the resolved `p_adjust_method`.
+For example, `KW_nemenyi_fdr` contains FDR-adjusted omnibus p-values
+and single-step Nemenyi p-values.
 }
 \description{
 The test is selected automatically according to the number of groups and
@@ -80,8 +97,6 @@ whether observations are paired:
   \item >2 groups, paired: Friedman rank-sum test, with exact post-hoc tests by default.
 }
 
-You can also perform post-hoc tests without correcting for test multiplicity (option `type = "none"`),
-even if it is not recommended.
 The following summary statistics can be computed:
 `median`, `mean`, `sd`, `min`, `max`, `q1`, `q3`, `n`, and `range`.
 For paired analyses, the summary statistics will be computed only for
@@ -93,12 +108,14 @@ removed from that variable-specific analysis to preserve complete pairs or
 repeated-measure blocks; when performing Wilcoxon's signed rank test, subjects
 ids must be in the same order across group variable to perform paired analyses
 correctly.
+In paired analyses, each subject-group combination may occur only once.
+
 For paired analyses involving more than two groups, the Friedman test
 requires a complete block design, where each subject must have
 exactly one observation for every level of the grouping variable.
 
 Missing subject-group combinations are not allowed, even when the
-miaaing observations do not contain any non-`NA` values.
+missing observations do not contain any non-`NA` values.
 
 A simple way to create a complete block design is:
 
@@ -118,6 +135,27 @@ data_complete <- dplyr::left_join(
 This operation creates all expected subject-group combinations and
 makes any missing observations explicit, allowing them to be identified
 and handled before running the analysis.
+
+By default, each variable is analysed using all available observations.
+Consequently, the number of observations may differ across variables
+depending on their missingness patterns.
+
+If you want all variables to be analysed using the same set of complete
+observations, you can remove rows containing at least one missing value
+before calling the function by passing \code{na.omit(data)} as the \code{data}
+argument. For example:
+
+\preformatted{
+cont_var_test(
+  data = na.omit(your_data),
+  variables = c("var1", "var2", "var3"),
+  group = "group"
+)
+}
+
+\if{html}{
+\figure{cont-var-test-flow.pdf}{options: width="100\%" alt="cont_var_test function workflow"}
+}
 }
 \examples{
 mtcars$vs <- factor(mtcars$vs)
@@ -128,6 +166,9 @@ mtcars$cyl <- factor(mtcars$cyl)
 cont_var_test(data = mtcars, variables = c('mpg', 'disp'), group = 'cyl',
 paired = FALSE, verbose = FALSE)
 }
+\references{
+Eisinga R, Heskes T, Pelzer B, Te Grotenhuis M. (2017) \emph{\href{https://doi.org/10.1186/s12859-017-1486-2}{Exact p-values for pairwise comparison of Friedman rank sums, with application to comparing classifiers}}. BMC Bioinformatics.
+}
 \author{
-Stefano Bergamini, Luca Lalli
+Stefano Bergamini, Luca Lalli, Jessica Gliozzo
 }

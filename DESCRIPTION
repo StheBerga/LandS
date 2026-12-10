@@ -48,7 +48,8 @@ Imports:
     scales, 
     stringr, 
     writexl, 
-    tidyr
+    tidyr,
+    ggh4x
 Suggests: 
     knitr,
     rmarkdown,
