@@ -152,6 +152,10 @@ cont_var_test(
   group = "group"
 )
 }
+
+\if{html}{
+\figure{cont-var-test-flow.pdf}{options: width="100\%" alt="cont_var_test function workflow"}
+}
 }
 \examples{
 mtcars$vs <- factor(mtcars$vs)
