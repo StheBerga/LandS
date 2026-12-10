@@ -123,7 +123,11 @@
 #'   group = "group"
 #' )
 #' }
-#'
+#' 
+#' \if{html}{
+#' \figure{cont-var-test-flow.pdf}{options: width="100\%" alt="cont_var_test function workflow"}
+#' }
+#' 
 #' @references
 #' Eisinga R, Heskes T, Pelzer B, Te Grotenhuis M. (2017) \emph{\href{https://doi.org/10.1186/s12859-017-1486-2}{Exact p-values for pairwise comparison of Friedman rank sums, with application to comparing classifiers}}. BMC Bioinformatics.
 #' @author Stefano Bergamini, Luca Lalli, Jessica Gliozzo
